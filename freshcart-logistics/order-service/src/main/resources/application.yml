@@ -1,0 +1,30 @@
+server:
+  port: 8085
+  error:
+    include-message: always
+    include-binding-errors: always
+
+spring:
+  application:
+    name: order-service
+  datasource:
+    url: jdbc:postgresql://localhost:5432/freshcart_order
+    username: postgres
+    password: ${DB_PASSWORD:Vanisha@7}
+  jpa:
+    hibernate:
+      ddl-auto: update
+    open-in-view: false
+
+eureka:
+  client:
+    service-url:
+      defaultZone: http://localhost:8761/eureka/
+  instance:
+    prefer-ip-address: true
+    instance-id: ${spring.application.name}:${server.port}
+
+# Same secret in every service + gateway (min 32 chars). Override with env var in real deployments.
+jwt:
+  secret: freshcart-logistics-jwt-secret-key-change-me-0123456789
+  expiration-ms: 3600000
